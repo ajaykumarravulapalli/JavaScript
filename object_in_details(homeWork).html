@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Object in Details</title>
+    </head>
+    <body>
+      <script>
+        const car={
+            brand:"toypota",
+            "car-modal":"Fortuner",
+        }
+        console.log(car["car-modal"]);
+
+        const book={
+            title:"JS Guide",
+            author:"Alex",
+        }
+        let key="author";
+        console.log(book[key]);
+
+        const obj1={
+            x:10,
+        }
+        const obj2={
+            y:20,
+        }
+        const result={
+        }
+        result.obj1=obj1;
+        result.obj2=obj2;
+        console.log(result);
+        console.log(result.obj1.x);
+        console.log(result.obj2.y);
+        
+      </script>
+    </body>
+</html>

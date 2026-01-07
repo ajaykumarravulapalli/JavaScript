@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Methods</title>
+  </head>
+  <body>
+    <h1>Array Methods</h1>
+    <ul>
+      <li>forEach() does NOT return a new array</li>
+      <li>It always returns undefined</li>
+      <li>Best for side effects</li>
+      <ol>
+        <li>Logging or debugging</li>
+        <li>Updating external variables( finding sum)</li>
+        <li>DOM manipulation</li>
+      </ol>
+    </ul>
+    <br /><br />
+    <h2>map() – transform every element</h2>
+    <ul>
+      <li>
+        Create a new array by transforming each element of the original array.
+      </li>
+      <ol>
+        <li>Runs a function on every item</li>
+
+        <li>The returned array has the same length</li>
+
+        <li>You must return a value for each element</li>
+      </ol>
+    </ul>
+    <br /><br />
+    <h2>filter() – select elements</h2>
+    <ul>
+      <li>
+        Create a new array containing only elements that pass a condition.
+      </li>
+      <ol>
+        <li>Runs a test on each item</li>
+        <li>
+          Returns true or false(Check if a number is even or not like conditions
+          are applied in filter)
+        </li>
+        <li>Resulting array may be shorter Example:</li>
+      </ol>
+    </ul>
+
+    <script>
+      /*    foreach(),  map(), filter(), reduce()  */
+
+      //   const myArray = [1, 2, 3, 4, 5, 6];
+      /* for (let i = 0; i < myArray.length; i++) {
+        console.log(myArray[i]);
+      } */
+
+      /*  myArray.forEach(iterate);
+      function iterate(i) {
+        console.log(i);
+      } */
+
+      /*
+      myArray.forEach(function iterate(i, index) {
+        console.log(index + " : " + i);
+      }); */
+
+      const myArray = [1, 2, 3, 4, 5, 6];
+      const multiple = [];
+      myArray.forEach(function (ele) {
+        multiple.push(ele * 10);
+      });
+      console.log(multiple);
+
+      /* MAP --in this methods [map] and [filter] creates an new_array automatically without creating array ourself */
+      const myArray1 = [1, 2, 3, 4, 5, 6];
+      const multiple1 = myArray.map(function (ele) {
+        return ele * 10;
+      });
+      console.log(multiple1);
+
+      /*
+
+      const myarr = [1, 2, 3, 100, 10];
+      const result = myarr.map((n) => n * 2);
+      console.log(result);
+      const result1 = myarr.filter((n) => n % 2 == 0);
+      console.log(result1);
+
+      */
+
+      const array = [1, 2, 3, 4, 5];
+      let total = 0;
+      for (let i = 0; i < array.length; i++) {
+        total += array[i];
+      }
+      console.log(total);
+
+      const array_ = [1, 2, 3, 4, 5];
+      const total_ = array_.reduce(function (sum, num) {
+        //Here sum parameter is called ACCUMELATOR in reduce method...
+        return sum + num;
+      }, 0); // In this the sum can be assigned as 10 then it starts from 10...
+      console.log(total_);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-Paper-Scissors</title>
+    <style>
+        body{
+            background-color: rgb(25,25,25);
+            color: white;
+        }
+        div{
+            text-align: center;
+        }
+        button{
+            border: none;   
+        }
+        .reset{
+             padding: 10px;
+            margin: 20px;
+            background-color: blue;
+            color: white;
+            font-size: 20px;
+            font-weight: 30px;
+            border-radius:10px;
+            border: none;
+        }
+        p{
+            text-align: center;
+            font-size: 30px;
+            font-weight: 50px;
+            font-style: italic;
+        }
+        .move-img{
+            background-color: rgb(25,25,25);  
+            border: 5px solid white;   
+            border-radius: 50%;
+            margin-left: 20px;
+            padding: 15px 15px;
+            
+             
+        }
+        img{
+            height: 100px;
+            width: 100px;
+        }
+        .name{
+            font-size: 50px;
+            font-weight: 600;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .image-result{
+            height: 50px;
+            width: 60px;
+        }
+    </style>
+</head>
+<body>
+    <p class="name"> Rock Paper Scissors </p>
+    <div>
+    <button onclick="playGame('rock');" class="move-img" ><img src="Images/rock-emoji.png" alt=""></button>
+    <button onclick="playGame('paper');" class="move-img"><img src="Images/paper-emoji.png" alt=""></button>
+    <button onclick="playGame('scissors')" class="move-img"><img src="Images/scissors-emoji.png" alt=""></button>
+    <p class="js-result"></p>
+    <p class="js-move"></p>
+    <p class="js-score"></p>
+
+    <button onclick="reset()"  class="reset">Reset Score</button>
+    </div>
+    <script>
+        //Global object creation
+        const score=JSON.parse(localStorage.getItem("score"));
+        
+       
+      const displayResult=document.querySelector('.js-result');
+      const displayMove = document.querySelector('.js-move');
+        displayScore();
+
+       function playGame(playerMove){
+        const computerGuess=computerMove();
+        let result="";
+        if(playerMove==="rock"){
+        if(computerGuess==='rock'){
+            result='Tie';
+        }else if(computerGuess==='paper'){
+            result='Loss';
+        }else
+        {
+           result='Won';
+        } 
+    }else if(playerMove==="paper"){
+         if(computerGuess==='rock'){
+             result='Won';
+         }else if(computerGuess==='paper'){
+             result='Tie';
+         }else
+         {
+             result='Loss';
+         }
+    }
+    else if(playerMove==="scissors"){
+         if(computerGuess==='rock'){
+             result='Loss';
+         }else if(computerGuess==='paper'){
+             result='Won';
+         }else
+         {
+            result='Tie';
+         }
+    }
+      if(result==='Won'){
+          score.Wins++;
+      }else if(result==='Loss'){
+          score.Losses++;
+      }else if(result==='Tie'){
+          score.Ties++;
+      }
+
+      displayScore();
+      displayResult.innerHTML=(`You ${result}.`);
+      displayMove.innerHTML=(`You <img class="image-result" src="Images/${playerMove}-emoji.png" alt=""> - <img class="image-result" src="Images/${computerGuess}-emoji.png" alt=""> Computer`);
+
+      localStorage.setItem("score",JSON.stringify(score));
+
+       // alert(`you choose ${playerMove} and computer choose ${computerGuess},Then you ${result}\n Won:${score.Wins} Loss:${score.Losses} Ties:${score.Ties}`);
+       }
+
+        function computerMove(){
+             let computerGuess='';
+            const value1=Math.random();
+             if(value1>=0 && value1< 1/3){
+                computerGuess='rock';
+            }else if(value1>=1/3 && value1< 2/3){
+                computerGuess='paper';
+            }else{
+                computerGuess='scissors';
+            }
+            return computerGuess;
+        }
+
+        function displayScore(){
+             const display= document.querySelector('.js-score');
+             display.innerHTML=(`Won:${score.Wins} Loss:${score.Losses} Ties:${score.Ties}`);
+        }
+
+       /* function reset(){
+              score.Wins=0;
+              score.Losses=0;
+              score.Ties=0;
+        }*/
+       function reset(){
+               score.Wins = 0;
+               score.Losses = 0;
+               score.Ties = 0;
+               displayScore();
+               displayMove.textContent='';
+               displayResult.textContent='';
+            //   console.log(displayMove.innerText);
+              localStorage.setItem("score", JSON.stringify(score));
+           //   alert("Score has been reset!");
+        }
+
+    </script>
+</body>
+</html>

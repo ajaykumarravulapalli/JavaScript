@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventListener</title>
+  </head>
+  <body>
+    <button onclick="" class="btn">Click Me</button>
+    <script>
+      //by using eventListener the performs multiple events in one event click
+
+      const buttonClick = document.body.querySelector(".btn");
+      const event1 = () => {
+        console.log("Hello1");
+      };
+      buttonClick.addEventListener("click", event1);
+
+      // buttonClick.removeEventListener("click", event1); --by using this we remove the event without executing immediatly
+
+      buttonClick.addEventListener("click", () => {
+        // Arrow function
+        console.log("Hello2");
+      });
+    </script>
+  </body>
+</html>

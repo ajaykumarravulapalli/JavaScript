@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+  </head>
+  <body>
+    <p>Todo List Practise 1</p>
+    <input
+      placeholder="Todo List"
+      class="js-input"
+      onkeydown="
+    if(event.key ==='Enter'){
+       add();
+    }"
+    />
+    <button class="js-btn" onclick="add()">Add</button>
+    <div class="display_Todo"></div>
+    <script>
+      const arr = [];
+      function display() {
+        let todo_list = "";
+        for (let i = 0; i < arr.length; i++) {
+          const element = arr[i];
+          const elementDisplay = `<p>${element}</p>`;
+          todo_list = todo_list + elementDisplay;
+        }
+        document.querySelector(".display_Todo").innerHTML = todo_list;
+      }
+      function add() {
+        const elementValue = document.querySelector(".js-input");
+        const inputValue = elementValue.value;
+        arr.push(inputValue);
+        console.log(arr);
+        elementValue.value = "";
+        display();
+      }
+    </script>
+  </body>
+</html>

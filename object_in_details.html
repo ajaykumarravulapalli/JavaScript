@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Object in Details</title>
+    </head>
+    <body>
+      <script>
+            const product={
+                item:"shirt",
+                price:150,
+            }
+            console.log(product);
+            console.log(product.brand);
+         
+           //   console.log(product.brand-time); --> it becomes an drawback that can be overcome by using BRACKET NOTATION 
+           // (product.delivary-time) ==> in this condition they can be substract the time property from the object from the brand property
+
+          product['item']="T-Shirt";
+          console.log(product);
+          product['location']="Guntur";
+          console.log(product);
+          console.log(product["delivary-time"]);
+         
+           const product1={
+                item:"shirt",
+                price:150,
+                "delivary-time":"20min",
+            }
+             console.log(product1["delivary-time"]);
+         
+         /* Nested Objects */
+         const obj1={
+            name:"ajay",
+            age:"19",
+            hobbies:{
+               watching:"movies",
+            },
+            greet : function(){
+                console.log("Hii hello this is function in object");
+            }
+         }
+         console.log(obj1);
+         console.log(obj1.hobbies);
+         console.log(obj1.hobbies.watching);
+         console.log(obj1.greet());
+         
+         /* observes */
+         console.log(typeof(obj1));  //object
+         console.log(typeof obj1.hobbies);   //object
+         console.log(typeof obj1.greet);  //function
+         console.log(typeof console);   //object
+         console.log(typeof console.log);  //function
+
+
+        </script>
+    </body>
+</html>

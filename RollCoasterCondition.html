@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Eligible</title>
+</head>
+<body>
+    <label for="weight">Weight : </label><input type="text" id="weight" placeholder="enter your weight"><br><br>
+    <label for="height">Height : </label><input type="text" id="height" placeholder="enter your height"><br><br>
+    <label for="age">Age : </label><input type="text" id="age" placeholder="enter your age"><br><br>
+    <button onclick="check()">Submit</button>
+    <script>
+        function check(){
+            let wg=document.getElementById('weight').value;
+            let hght=document.getElementById('height').value;
+            let ageNum=document.getElementById('age').value;
+            if(wg>60 && wg<120){
+                if(hght>4.5 && hght<7){
+                    if(ageNum>20 && ageNum<60){
+                        alert(`You are eligible for rollcoaster`);
+                    }
+                    else{
+                         alert(`You are not eligible for rollcoaster based on age`);
+                    }
+                }
+                else{
+                     alert(`You are not eligible for rollcoaster based on height`);
+                }
+            }
+           else{
+             alert(`You are not eligible for rollcoaster based on weight`);
+           }
+        }
+    </script>
+</body>
+</html>

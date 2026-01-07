@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truthy-Falsy</title>
+</head>
+<body>
+    <script>
+        if(6){
+            console.log("Hi Hello");  //---executed (Truthy)
+        }
+        if("HI"){
+             console.log("Hi Hello , How Are You");    //---executed (Truthy)
+        }
+
+         //--- not executed (Falsy)---->{0,""(empty_string),NaN,undefined,null}
+        if(0){  
+            console.log("my name arjun");  
+        }
+        if(""){
+            console.log("What Is Your Name");
+        }
+        //NaN---Not a Number
+        console.log("hello"/5);
+        if("hello"/5){
+            console.log("What Is Your Name");
+        }
+        // undefined
+        let a;
+        console.log(typeof(a));
+        console.log(a);
+
+       // Ternary Operator
+        const var1= true?'Truthy':'Falsy';
+        console.log(var1);
+
+        const var2= 0?'Truthy':'Falsy';
+        console.log(var2);
+
+
+        // Guard Operator( && )
+        false && console.log("Hello") //---Not executed
+        5 && console.log("Hello") //--- executed
+        
+
+        // Default Operator( || ) it can be similar to Guard Operator
+        const currency="INR" || "USD";
+        console.log(currency);  //----by default prints INR 
+        const currency1="" || "USD";
+        console.log(currency1); //---USD
+
+    </script>
+</body>
+</html>

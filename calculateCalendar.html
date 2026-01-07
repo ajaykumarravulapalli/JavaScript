@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate_calender</title>
+</head>
+<body>
+    <input type="text" id="username" placeholder="Enter number">
+<button onclick="getInput()">Submit</button>
+
+<script>
+function getInput() {
+
+let n = Number(document.getElementById("username").value);
+
+let years = Math.floor(n / 365);
+n %= 365;
+
+let months = Math.floor(n / 30);
+let days = n % 30;
+
+alert(`${years} years ${months} months ${days} days`);
+
+}
+/*  let n = document.getElementById("username").value;
+  let year=0,months=0,days=0;
+  while(n>365){
+    year+=1;
+    n=n-365;
+  }
+  while(n>30){
+     months+=1;
+    n=n-30;
+  }
+  days=n;
+  alert(`${year} years ${months} months ${days} days `);
+}
+  */
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+  </head>
+  <body>
+    <h1 id="login">Login page</h1>
+    <!-- Representation Login -->
+    <form onsubmit="return validate()" action="Success.html" method="post">
+      <label for="username">UserName :</label>
+      <input type="text" id="username" name="username" /><br /><br />
+
+      <label for="password">Password :</label>
+      <input type="password" id="password" name="password" /><br /><br />
+
+      <label for="currentPassword">Current Password :</label>
+      <input
+        type="password"
+        id="currentPassword"
+        name="currentPassword"
+      /><br /><br />
+      <label>Select Gender:</label><br />
+      <input type="radio" id="male" name="gender" value="male" />
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female" />
+      <label for="female">Female</label> <br /><br />
+      <label for="mobile">Mobile Number:</label>
+      <input type="tel" id="mobile" name="number" /><br /><br />
+      <label for="dob">Enter DOB :</label>
+      <input type="date" id="dob" name="dob" /><br /><br />
+      <label for="email">Email :</label>
+      <input type="email" id="email" name="e_mail" /><br /><br />
+      <label for="email">Email Address :</label>
+      <textarea name="email" id="email_add"></textarea><br /><br />
+      <label for="qualify">Select Qualification :</label>
+      <select id="qualify" name="qualification">
+        <option value="">Select</option>
+        <option value="high_school">High School</option>
+        <option value="diploma">Diploma</option>
+        <option value="bachelor">Bachelor's Degree</option></select
+      ><br /><br />
+      <label for="time">Prefered Shift :</label>
+      <input type="checkbox" name="day_time" id="day" />DayShift
+      <input type="checkbox" name="night_time" id="night" />NightShift
+      <input type="checkbox" name="both_time" id="both" />DayShift/NightShift
+      <br /><br />
+      <label for="file">Upload Your File :</label>
+      <input type="file" id="fileUpload" /><br /><br />
+      <input type="submit" value="Login" />
+    </form>
+
+    <script>
+      function validate() {
+        // request data gathering logic
+        let userName = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+        let currPassword = document.getElementById("currentPassword").value;
+        let mobileNo = document.getElementById("mobile").value;
+
+        let regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,12}$/;
+        let mobileRegex = /^[0-9]{10}$/;
+
+        // validation Logic
+        if (userName === "") {
+          alert("Please Enter UserName");
+          return false;
+        }
+        if (password == "") {
+          alert("Please Enter your Password");
+          return false;
+        }
+        if (password.length < 8 || password.length > 12) {
+          alert("Please Enter Password with (8-12) Characters");
+          return false;
+        }
+        if (!regex.test(password)) {
+          alert("password should be combination of [a-z] [A-Z] and [0-9] ");
+          return false;
+        }
+        if (password !== currPassword) {
+          alert("Please Enter Correct Current Password");
+          return false;
+        }
+        if (mobileNo.length == 0) {
+          alert("Please enter the Mobile NO.");
+          return false;
+        }
+        if (mobileNo.length > 10 || mobileNo.length < 10) {
+          alert("Please enter proper 10 digits Mobile NO.");
+          return false;
+        }
+        if (!mobileRegex.test(mobileNo)) {
+          alert("Enter the number [0-9]");
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>

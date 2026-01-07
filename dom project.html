@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DOM Project</title>
+        <style>
+          a{
+            text-decoration: none;
+            font-weight: bold;
+            color: blue;
+          }
+        </style>
+    </head>
+    <body>
+        <p>Subcribe the Youtube Channel</p>
+        <button onclick="button()" class="js-btn">Subscribe</button>
+        <button onclick="follow()" class="js-flw">Follow</button>
+        <p>Amazon Shipping Calculator</p>
+        <p>Orders under 100 = +10 shipping.</p>
+        <p>Orders over 100 = FREE shipping.</p>
+        <input class="js-input" placeholder="Cost of order" type="text" onkeydown="
+        if(event.key ==='Enter'){
+          amazomShippingCalculator();
+        } ">
+        <button onclick="amazomShippingCalculator()">Calculate</button>
+        <p class="js-costDisplay"></p>
+        <br/><br/>
+        <p>Rock Paper Scissors</p>
+        <a href="DOM-Rock-Paper-Scissors.html" target="_blank">Click Me.</a>
+        <script>
+
+             const costDisplay = document.querySelector('.js-costDisplay');
+
+            function button(){
+          const clickButton= document.querySelector('.js-btn');
+          if(clickButton.innerText === 'Subscribe'){
+          clickButton.innerText="Subscribed";
+          }
+          else{
+            clickButton.innerText="Subscribe";
+          }
+
+            }
+
+            function follow(){
+          const flwButton= document.querySelector('.js-flw');
+          if(flwButton.innerText === 'Follow'){
+            flwButton.innerText="Followed";
+          }
+          else{
+            flwButton.innerText="Follow";
+          }
+
+            }
+            
+            function amazomShippingCalculator(){
+              const inputVariable = document.querySelector('.js-input');
+              let cost=Number(inputVariable.value);
+              if(cost<=100){
+                costDisplay.innerHTML=(`${cost}/-`);
+              }
+              else{
+                costDisplay.innerHTML=(`${cost +10} /-`);
+              }
+            }
+        </script>
+    </body>
+</html>

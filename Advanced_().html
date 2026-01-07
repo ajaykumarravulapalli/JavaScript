@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Function</title>
+  </head>
+  <body>
+    <h1>Advanced in Functions</h1>
+    <h3>Synchronous code</h3>
+    <p>
+      Synchronous code runs step by step. Each operation blocks the next one
+      until it finishes.
+    </p>
+    <ul>
+      <li>One task at a time</li>
+      <li>The program waits for each task to complete</li>
+      <li>Easier to read and reason about</li>
+    </ul>
+    <br /><br />
+    <h3>ASynchronous code</h3>
+    <p>
+      Asynchronous code allows tasks to run without blocking the main flow. Long
+      operations run in the background, and results are handled later.
+    </p>
+    <ul>
+      <li>Non-blocking</li>
+      <li>Uses callbacks, promises, or async/await</li>
+      <li>Program continues while waiting</li>
+    </ul>
+    <script>
+      greet(); // Here without defining before we call the function is using " HOISTING CONCEPT "
+      function greet() {
+        console.log("Hello");
+      }
+      function greet1(a, b = 100) {
+        // Here we assign a default value for b parameter
+        return a + b;
+      }
+      let fun2 = greet1(120, 23);
+      let fun1 = greet1(120);
+      console.log(fun2);
+      console.log(fun1);
+
+      function greed2(a, b) {
+        console.log(`The multiple of ${a} and ${b} is : ${a * b}`);
+      }
+
+      greed2(10, 5);
+
+      const details = {
+        name: "Hello",
+        age: 19,
+        gender: "male",
+        /*
+         num: function number() {
+          console.log("Print the numbers bro");
+        },
+        */
+        num: function () {
+          // --> The function without naming is known as " ANONYMOUS FUNCTION "
+          console.log("Print the numbers bro");
+        },
+      };
+      console.log(details.num());
+      console.log(typeof details.num); // function
+
+      /*
+      let val = function sendMessage() {
+        console.log("Hello How Are You");
+      };
+      */
+      // Here we represents the above function as Anonymous Function(The function without name)...
+      let val = function () {
+        console.log("Hello How Are You");
+      };
+      console.log(val());
+
+      // CALL BACK FUNCTION
+      /*
+      function greeting(para) {
+        console.log("Hi happpy new year");
+        para();
+      }
+      greeting(function reply() {
+        console.log("Same to you ...");              
+      });
+      */
+
+      function greeting(para) {
+        para();
+      }
+      greeting(function reply() {
+        console.log("Same to you ...");
+      });
+
+      /*
+      // This is the one of the exmaple for " CALLBACK FUNCTIONS "
+      setTimeout(function run() {
+        console.log("Hello Baby...");
+      }, 5000); //Asynchronous code
+     */
+
+      setInterval(function () {
+        //By using this they can print every 5seconds...
+        console.log("Hello Baby");
+      }, 5000);
+    </script>
+  </body>
+</html>

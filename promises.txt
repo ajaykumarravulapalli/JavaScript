@@ -1,0 +1,18 @@
+ 
+ Real-life Example:
+==========================
+
+Two friends: Rahul and ravi
+Rahul promises to bring movie tickets for ravi
+
+Promises States:
+=====================
+
+pending - Rahul says: "I'll bring the tickets."
+🫱 He didn't bring them yet. Still waiting.
+
+Resloved - Rahul brings the tickets.    //Fullfilled
+🫱 promise is successful
+
+Rejected  - Rahul says: "sorry, tickets are not available."
+🫱 promises failed

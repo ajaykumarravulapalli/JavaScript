@@ -1,0 +1,22 @@
+1. callBack function as Anonymous Function.
+
+ let prices=[20000,30000,50000];
+ const newPrices=map.prices((val)=>{  Anonymous function
+           return val-5000;
+ });
+ console.log(newPrices);
+
+ 2.callBack function with name sample
+ 
+ function sample(){
+     console.log("Hi");
+ }
+ function demo(callBack){
+    return callBack;
+ }
+ demo(sample());
+
+ callStack ==== uses the LIBUV THREAD POOL...!
+
+
+

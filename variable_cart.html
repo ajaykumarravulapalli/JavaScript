@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CART</title>
+        <style>
+            button{
+                padding: 20px;
+                margin: 20px;
+                background-color: blue;
+                color: white;
+                border: none;
+                font-size: 20px;
+                font-weight: 40px;
+                border-radius: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <button onclick="
+                console.log(`cart quantity ${quantity}`);
+                ">Show Quality</button>
+            <button onclick="
+               quantity=quantity+1;
+                console.log(`add to cart quantity ${quantity}`);
+            ">Add to Cart</button>
+            <button onclick="
+              quantity=quantity+2;
+              console.log(`cart quantity ${quantity}`);
+            ">+2</button>
+            <button onclick="
+            quantity=quantity+3;
+              console.log(`cart quantity ${quantity}`);
+            ">+3</button>
+            <button onclick="
+              quantity=0;
+              console.log(`cart quantity ${quantity}`);
+            ">Reset Cart</button>
+        </div>
+        <script>
+           let quantity=0;
+        </script>
+    </body>
+</html>
